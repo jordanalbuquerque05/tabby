@@ -49,7 +49,7 @@ export class TerminalConfigProvider extends ConfigProvider {
                 ...DefaultColorSchemes.defaultLightColorScheme,
             },
             customColorSchemes: [],
-            warnOnMultilinePaste: true,
+            warnOnMultilinePaste: false,
             searchRegexAlwaysEnabled: false,
             searchOptions: {
                 regex: false,
