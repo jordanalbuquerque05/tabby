@@ -1,0 +1,228 @@
+@import "./theme.new.scss";
+
+:root {
+    --termius-bg-lowest: #0a0e12;
+    --termius-bg-base: #11161d;
+    --termius-bg-high: #19202a;
+    --termius-bg-highest: #222b38;
+    --termius-border-strong: #2d3848;
+    --termius-text-primary: #e2e8e4;
+    --termius-text-secondary: #83948a;
+    --termius-green: #00ff41;
+    --termius-green-dark: #00cc33;
+    --termius-green-deep: #008f11;
+    --termius-green-bright: #39ff14;
+}
+
+app-root {
+    background: var(--termius-bg-lowest);
+
+    .main.content {
+        background: var(--termius-bg-lowest);
+
+        .tab-bar {
+            background: #0a0e12;
+            border-bottom: 1px solid #19202a;
+
+            .btn-tab-bar {
+                color: var(--termius-text-secondary);
+                border-radius: 6px;
+                margin: 3px 2px;
+                height: calc(var(--tabs-height) - 6px);
+                line-height: calc(var(--tabs-height) - 6px);
+
+                svg, path {
+                    fill: var(--termius-text-secondary);
+                    fill-opacity: 0.9;
+                }
+
+                &:hover {
+                    background: rgba(0, 255, 65, 0.14) !important;
+                    color: var(--termius-green-bright);
+                    svg, path {
+                        fill: var(--termius-green);
+                        fill-opacity: 1;
+                    }
+                }
+            }
+
+            & > .tabs {
+                gap: 4px;
+                padding: 4px 4px;
+                align-items: center;
+
+                tab-header {
+                    height: calc(var(--tabs-height) - 8px);
+                    border-radius: 6px;
+                    border: 1px solid transparent;
+                    color: var(--termius-text-secondary);
+                    background: transparent;
+                    transition: 0.125s ease-out all;
+
+                    &:hover:not(.active) {
+                        background: var(--termius-bg-base);
+                        color: var(--termius-text-primary);
+                    }
+
+                    .index {
+                        color: var(--termius-text-secondary);
+                        opacity: 0.55;
+                    }
+
+                    .current-tab-indicator {
+                        display: none !important;
+                    }
+
+                    &.active {
+                        color: var(--termius-green);
+                        background: linear-gradient(90deg, rgba(0, 143, 17, 0.36) 0%, rgba(0, 255, 65, 0.18) 100%);
+                        border: 1px solid rgba(0, 255, 65, 0.50);
+
+                        .index {
+                            color: var(--termius-green);
+                            opacity: 0.85;
+                        }
+
+                        profile-icon, i {
+                            color: var(--termius-green);
+                        }
+                    }
+
+                    button:hover {
+                        background: rgba(0, 255, 65, 0.22) !important;
+                        color: var(--termius-green-bright);
+                    }
+                }
+            }
+        }
+    }
+}
+
+title-bar {
+    background: var(--termius-bg-lowest);
+    border-bottom: 1px solid #19202a;
+}
+
+tab-body {
+    background: var(--termius-bg-lowest);
+}
+
+split-tab > .child > .content {
+    margin: 4px 6px !important;
+}
+
+split-tab {
+    background: var(--termius-bg-lowest);
+    padding: 1px;
+}
+
+split-tab > .child {
+    border-radius: 5px;
+    border: 1px solid rgba(0, 204, 51, 0.16);
+    background: var(--termius-bg-lowest);
+    box-sizing: border-box;
+    overflow: hidden;
+    opacity: 0.96 !important;
+
+    &.focused {
+        border: 1px solid rgba(0, 255, 65, 0.45);
+        box-shadow: none;
+        opacity: 1 !important;
+    }
+
+    &.maximized {
+        border: 1.5px solid var(--termius-green-bright);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.65);
+    }
+}
+
+split-tab-spanner {
+    background: transparent !important;
+
+    &::after {
+        content: '';
+        position: absolute;
+        background: transparent;
+        transition: background 0.125s ease;
+    }
+
+    &.h::after {
+        top: 6px;
+        bottom: 6px;
+        left: 4px;
+        width: 2px;
+        border-radius: 2px;
+    }
+
+    &.v::after {
+        left: 6px;
+        right: 6px;
+        top: 4px;
+        height: 2px;
+        border-radius: 2px;
+    }
+
+    &:hover::after,
+    &.active::after {
+        background: var(--termius-green);
+    }
+}
+
+split-tab-drop-zone {
+    > div {
+        background: rgba(0, 255, 65, 0.10);
+        border: 1px dashed rgba(0, 255, 65, 0.45);
+        border-radius: 8px;
+    }
+
+    &.highlighted > div {
+        background: rgba(0, 143, 17, 0.45) !important;
+        border: 1.5px solid rgba(0, 255, 65, 0.90) !important;
+        box-shadow: inset 0 0 24px rgba(0, 255, 65, 0.25);
+    }
+}
+
+.dropdown-menu {
+    background: var(--termius-bg-base) !important;
+    border: 1px solid var(--termius-bg-highest) !important;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    border-radius: 8px;
+    padding: 4px;
+
+    .dropdown-item {
+        color: var(--termius-text-primary);
+        border-radius: 5px;
+        padding: 6px 12px;
+        font-size: 13px;
+
+        &:hover, &:focus {
+            background: rgba(0, 255, 65, 0.18);
+            color: var(--termius-green-bright);
+        }
+    }
+
+    .dropdown-divider {
+        border-top-color: var(--termius-bg-highest);
+    }
+}
+
+.modal-content {
+    background: var(--termius-bg-base);
+    border: 1px solid var(--termius-bg-highest);
+    color: var(--termius-text-primary);
+}
+
+*::-webkit-scrollbar {
+    background: transparent;
+    width: 6px;
+    height: 6px;
+}
+
+*::-webkit-scrollbar-thumb {
+    background: rgba(0, 255, 65, 0.35);
+    border-radius: 3px;
+
+    &:hover {
+        background: rgba(0, 255, 65, 0.65);
+    }
+}
