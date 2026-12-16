@@ -36,7 +36,7 @@ export class TerminalConfigProvider extends ConfigProvider {
             rightClick: 'menu',
             pasteOnMiddleClick: true,
             copyOnSelect: false,
-            copyAsHTML: true,
+            copyAsHTML: false,
             scrollOnInput: true,
             altIsMeta: false,
             wordSeparator: ' ()[]{}\'"',
@@ -134,11 +134,12 @@ export class TerminalConfigProvider extends ConfigProvider {
                     'Ctrl-Shift-C',
                 ],
                 paste: [
+                    'Ctrl-V',
                     'Ctrl-Shift-V',
                     'Shift-Insert',
                 ],
                 'select-all': ['Ctrl-Shift-A'],
-                clear: [],
+                clear: ['Ctrl-Shift-K'],
                 'zoom-in': [
                     'Ctrl-=',
                     'Ctrl-Shift-=',
@@ -166,7 +167,7 @@ export class TerminalConfigProvider extends ConfigProvider {
                 'focus-all-tabs': [
                     'Ctrl-Alt-Shift-I',
                 ],
-                'insert-new-line': ['Alt-Shift-Enter'],
+                'insert-new-line': ['Shift-Enter', 'Alt-Shift-Enter'],
                 'scroll-to-top': ['Ctrl-PageUp'],
                 'scroll-page-up': ['Alt-PageUp'],
                 'scroll-up': ['Ctrl-Shift-Up'],
@@ -186,11 +187,12 @@ export class TerminalConfigProvider extends ConfigProvider {
                     'Ctrl-Shift-C',
                 ],
                 paste: [
+                    'Ctrl-V',
                     'Ctrl-Shift-V',
                     'Shift-Insert',
                 ],
                 'select-all': ['Ctrl-Shift-A'],
-                clear: [],
+                clear: ['Ctrl-Shift-K'],
                 'zoom-in': [
                     'Ctrl-=',
                     'Ctrl-Shift-=',
@@ -218,7 +220,7 @@ export class TerminalConfigProvider extends ConfigProvider {
                 'focus-all-tabs': [
                     'Ctrl-Alt-Shift-I',
                 ],
-                'insert-new-line': ['Alt-Shift-Enter'],
+                'insert-new-line': ['Shift-Enter', 'Alt-Shift-Enter'],
                 'scroll-to-top': ['Ctrl-PageUp'],
                 'scroll-page-up': ['Alt-PageUp'],
                 'scroll-up': ['Ctrl-Shift-Up'],

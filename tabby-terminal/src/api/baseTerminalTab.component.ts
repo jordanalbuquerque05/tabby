@@ -546,6 +546,12 @@ export class BaseTerminalTabComponent<P extends BaseTerminalProfile> extends Bas
 
     async paste (): Promise<void> {
         let data = this.platform.readClipboard()
+        if (!data.length) {
+            if (this.platform.hasClipboardImage()) {
+                this.sendInput('\x16')
+            }
+            return
+        }
         if (this.hostApp.platform === Platform.Windows) {
             data = data.replaceAll('\r\n', '\r')
         } else {
@@ -740,12 +746,26 @@ export class BaseTerminalTabComponent<P extends BaseTerminalProfile> extends Bas
             }
         }
 
-        this.termContainerSubscriptions.subscribe(this.frontend.title$, title => this.zone.run(() => {
+        this.termContainerSubscriptions.subscribe(this.frontend.title$, title => {
             if (!this.disableDynamicTitle) {
-                const cleanedTitle = this.formatTerminalTitle(title)
-                this.setTitle(cleanedTitle)
+                const trimmed = title.trim()
+                if (/^[a-zA-Z]:\\.*\.exe(?:\s+-\s+.+)?$/i.test(trimmed) && this.session?.supportsWorkingDirectory()) {
+                    this.session.getWorkingDirectory().then(cwd => {
+                        this.zone.run(() => {
+                            this.setTitle(cwd ?? this.formatTerminalTitle(title))
+                        })
+                    }).catch(() => {
+                        this.zone.run(() => {
+                            this.setTitle(this.formatTerminalTitle(title))
+                        })
+                    })
+                    return
+                }
+                this.zone.run(() => {
+                    this.setTitle(this.formatTerminalTitle(title))
+                })
             }
-        }))
+        })
 
         this.termContainerSubscriptions.subscribe(this.focused$, () => this.frontend && (this.frontend.enableResizing = true))
         this.termContainerSubscriptions.subscribe(this.blurred$, () => this.frontend && (this.frontend.enableResizing = false))

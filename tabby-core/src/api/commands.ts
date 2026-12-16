@@ -37,7 +37,9 @@ export class Command {
         const command = new Command()
         command.label = button.title
         command.sublabel = button.sublabel
-        command.run = async () => button.click?.()
+        if (button.click) {
+            command.run = async () => button.click!()
+        }
         if (button.submenu) {
             command.submenu = async () => (await button.submenu!()).map(item => Command.fromToolbarButton(item))
         } else if (button.submenuItems) {

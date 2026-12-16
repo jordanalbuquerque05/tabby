@@ -74,8 +74,11 @@ title-bar(
                         .dropdown-menu(ngbDropdownMenu)
                             ng-container(*ngFor='let sub of getButtonSubmenu(button)')
                                 .dropdown-divider(*ngIf='sub.label === "---"')
+                                .dropdown-header.text-uppercase.small.opacity-75(
+                                    *ngIf='sub.label !== "---" && !sub.run'
+                                ) {{sub.label}}
                                 button.dropdown-item.d-flex.align-items-center.gap-2(
-                                    *ngIf='sub.label !== "---"',
+                                    *ngIf='sub.label !== "---" && sub.run',
                                     ngbDropdownItem,
                                     (click)='toolbarDropdown.close(); sub.run && sub.run()'
                                 )

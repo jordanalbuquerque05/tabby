@@ -122,8 +122,8 @@ export class AppService {
                         }
                     }
                 }
-            } else if (this.bootstrapData.isMainWindow && !this.bootstrapData.createWorkspace) {
-                if (config.store.recoverTabs) {
+            } else if (this.bootstrapData.isMainWindow) {
+                if (!this.bootstrapData.createWorkspace && config.store.recoverTabs) {
                     const tabs = await this.tabRecovery.recoverTabs()
                     for (const tab of tabs) {
                         this.openNewTabRaw(tab)
@@ -141,6 +141,10 @@ export class AppService {
         })
 
         hostWindow.windowFocused$.subscribe(() => this._activeTab?.emitFocused())
+        hostWindow.becameMainWindow$.subscribe(() => {
+            this.tabRecovery.enabled = true
+            this.recoveryStateChangedHint.next()
+        })
     }
 
     addTabRaw (tab: BaseTabComponent, index: number|null = null): void {
@@ -154,11 +158,11 @@ export class AppService {
         this.tabsChanged.next()
         this.tabOpened.next(tab)
 
-        if (this.bootstrapData.isMainWindow) {
-            tab.recoveryStateChangedHint$.subscribe(() => {
+        tab.recoveryStateChangedHint$.subscribe(() => {
+            if (this.bootstrapData.isMainWindow) {
                 this.recoveryStateChangedHint.next()
-            })
-        }
+            }
+        })
 
         tab.titleChange$.subscribe(() => {
             if (tab === this._activeTab) {
@@ -577,6 +581,9 @@ export class AppService {
     }
 
     async closeWindow (): Promise<void> {
+        if (this.bootstrapData.isMainWindow) {
+            this.tabRecovery.enabled = true
+        }
         await this.tabRecovery.saveTabs(this.tabs)
         this.tabRecovery.enabled = false
         if (await this.closeAllTabs()) {

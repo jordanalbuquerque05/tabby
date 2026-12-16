@@ -520,7 +520,7 @@ export class XTermFrontend extends Frontend {
         }
 
         host.addEventListener('wheel', this.hostEventHandlers.wheel, { capture: true, passive: true })
-        host.addEventListener('dragOver', this.hostEventHandlers.dragOver)
+        host.addEventListener('dragover', this.hostEventHandlers.dragOver)
         host.addEventListener('drop', this.hostEventHandlers.drop)
         host.addEventListener('mousedown', this.hostEventHandlers.mousedown)
         host.addEventListener('mouseup', this.hostEventHandlers.mouseup)
@@ -546,7 +546,7 @@ export class XTermFrontend extends Frontend {
         this.resizePending = false
         if (host && this.hostEventHandlers) {
             host.removeEventListener('wheel', this.hostEventHandlers.wheel, true)
-            host.removeEventListener('dragOver', this.hostEventHandlers.dragOver)
+            host.removeEventListener('dragover', this.hostEventHandlers.dragOver)
             host.removeEventListener('drop', this.hostEventHandlers.drop)
             host.removeEventListener('mousedown', this.hostEventHandlers.mousedown)
             host.removeEventListener('mouseup', this.hostEventHandlers.mouseup)

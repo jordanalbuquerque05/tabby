@@ -13,11 +13,13 @@ export abstract class HostWindowService {
     get windowCloseRequest$ (): Observable<void> { return this.windowCloseRequest }
     get windowMoved$ (): Observable<void> { return this.windowMoved }
     get windowFocused$ (): Observable<void> { return this.windowFocused }
+    get becameMainWindow$ (): Observable<void> { return this.becameMainWindow }
 
     protected windowShown = new Subject<void>()
     protected windowCloseRequest = new Subject<void>()
     protected windowMoved = new Subject<void>()
     protected windowFocused = new Subject<void>()
+    protected becameMainWindow = new Subject<void>()
 
     abstract readonly isFullscreen: boolean
     abstract reload (): void
